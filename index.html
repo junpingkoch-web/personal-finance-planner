@@ -4,6 +4,140 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Personal Finance Planner · 个人财务规划表 · Finanzplaner</title>
+<meta name="description" content="Free local Personal Finance Planner: track budgets, expenses &amp; savings goals in CHF/EUR/USD/CNY/GBP. 免费本地个人财务规划表。Lokaler Finanzplaner.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://junpingkoch-web.github.io/personal-finance-planner/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Personal Finance Planner · 个人财务规划表 · Finanzplaner">
+<meta property="og:description" content="Free browser-based Personal Finance Planner for budgets, expenses, and savings goals in CHF, EUR, USD, CNY, and GBP — 100% localStorage, no account.">
+<meta property="og:url" content="https://junpingkoch-web.github.io/personal-finance-planner/">
+<meta property="og:image" content="https://junpingkoch-web.github.io/images/personal-finance-planner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Personal Finance Planner · 个人财务规划表 · Finanzplaner">
+<meta name="twitter:description" content="Track income, expenses, budgets, and savings goals locally in your browser. Zero account required.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Personal Finance Planner",
+  "url": "https://junpingkoch-web.github.io/personal-finance-planner/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "inLanguage": ["en", "zh", "de"],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CHF"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Junping Koch",
+    "url": "https://junpingkoch-web.github.io/"
+  },
+  "description": "Free trilingual browser-based personal finance planner to track income, expenses, category budgets, and savings goals in CHF, EUR, USD, CNY, and GBP. All data stays locally in browser localStorage."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Where is my financial data stored?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Everything you enter is stored solely in your own browser's localStorage under keys prefixed with pfp_. There is no user account, no login, and no server-side database. Clearing your browser site data removes all entries."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are budget status labels calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each category compares recorded expenses in the selected planning period against its budget amount. Under 80% is marked OK, 80% to 100% is marked Near limit, and anything above 100% is marked Over."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which currencies are supported and how do I back up my plan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can switch between CHF, EUR, USD, CNY, and GBP at any time (no automatic FX conversion is applied). To keep an archive, click Print for a clean report or Save Document to download a standalone HTML snapshot."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this planner provide financial or tax advice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. This is strictly a free personal tracking and budgeting utility. It does not connect to banks and does not constitute financial, investment, legal, or tax advice."
+      }
+    }
+  ]
+}
+</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied',
+    'analytics_storage': 'denied', 'wait_for_update': 500
+  });
+  (function(){
+    var KEY = 'cookieConsent';
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    function apply(g) {
+      var v = g ? 'granted' : 'denied';
+      gtag('consent', 'update', {
+        ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v
+      });
+    }
+    if (saved === 'granted') {
+      apply(true);
+    } else if (saved !== 'denied') {
+      document.addEventListener('DOMContentLoaded', function () {
+        var b = document.createElement('div');
+        b.className = 'cookie-banner';
+        b.setAttribute('role', 'region');
+        b.setAttribute('aria-label', 'Cookie settings');
+        b.innerHTML =
+          '<div class="cookie-text">' +
+            '<span data-lang-block="en">This site uses cookies for anonymized analytics and potential future ads.</span>' +
+            '<span data-lang-block="zh">本站使用 Cookie 进行匿名访问统计。你的财务数据仅保存在本地浏览器。</span>' +
+            '<span data-lang-block="de">Diese Website nutzt Cookies für anonymisierte Statistik. Ihre Finanzdaten bleiben lokal im Browser.</span>' +
+          '</div>' +
+          '<div class="cookie-actions">' +
+            '<button type="button" id="cc-reject" class="cookie-btn cookie-btn-reject">' +
+              '<span data-lang-block="en">Essential only</span>' +
+              '<span data-lang-block="zh">仅必要</span>' +
+              '<span data-lang-block="de">Nur essenziell</span>' +
+            '</button>' +
+            '<button type="button" id="cc-accept" class="cookie-btn cookie-btn-accept">' +
+              '<span data-lang-block="en">Accept</span>' +
+              '<span data-lang-block="zh">接受</span>' +
+              '<span data-lang-block="de">Akzeptieren</span>' +
+            '</button>' +
+          '</div>';
+        document.body.appendChild(b);
+        document.getElementById('cc-accept').addEventListener('click', function () {
+          try { localStorage.setItem(KEY, 'granted'); } catch (e) {}
+          apply(true); b.remove();
+        });
+        document.getElementById('cc-reject').addEventListener('click', function () {
+          try { localStorage.setItem(KEY, 'denied'); } catch (e) {}
+          apply(false); b.remove();
+        });
+      });
+    }
+  })();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7LZZQ43QD6"></script>
+<script>
+  gtag('js', new Date());
+  gtag('config', 'G-7LZZQ43QD6');
+</script>
 <style>
   :root{
     --bg:#fdf4e3; --card:#ffffff; --ink:#1a2140; --sub:#6b6a85;
@@ -105,8 +239,59 @@
   .show-more-btn{background:none;border:1px solid var(--line);color:var(--purple);font-weight:700;font-size:12.5px;padding:7px 16px;border-radius:999px;}
   .show-more-btn:hover{background:#f6f3ff;}
 
+  html[lang="en"] [data-lang-block]:not([data-lang-block="en"]),
+  html[lang="zh"] [data-lang-block]:not([data-lang-block="zh"]),
+  html[lang="de"] [data-lang-block]:not([data-lang-block="de"]){display:none;}
+
+  .top-back-link{
+    display:inline-flex;align-items:center;gap:6px;margin-bottom:12px;
+    font-size:12.5px;font-weight:700;color:var(--purple);text-decoration:none;
+  }
+  .top-back-link:hover{text-decoration:underline;}
+
+  .guide-section{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 26px 24px;box-shadow:0 2px 10px rgba(26,33,64,.04);
+  }
+  .guide-section h2{font-size:19px;margin:0 0 10px;font-weight:800;color:var(--ink);}
+  .guide-section h3{font-size:14.5px;margin:18px 0 8px;font-weight:700;color:var(--ink);}
+  .guide-section p{font-size:14px;line-height:1.72;color:var(--ink);margin:0 0 10px;max-width:74ch;}
+  .guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0 8px;}
+  .guide-step{background:#fffdf8;border:1px solid var(--line);border-radius:12px;padding:14px 16px;}
+  .guide-step strong{display:block;font-size:13.5px;margin-bottom:4px;color:var(--ink);}
+  .guide-step p{font-size:13px;line-height:1.6;color:var(--sub);margin:0;}
+  .guide-list{margin:8px 0 12px;padding-left:20px;font-size:13.5px;line-height:1.7;color:var(--ink);}
+  .guide-list li{margin-bottom:5px;}
+  .faq-list{display:grid;gap:10px;margin-top:10px;}
+  .faq-item{background:#fffdf8;border:1px solid var(--line);border-radius:12px;padding:12px 16px;}
+  .faq-item strong{display:block;font-size:13.5px;margin-bottom:4px;color:var(--ink);}
+  .faq-item p{font-size:13px;line-height:1.65;color:var(--sub);margin:0;}
+
+  .site-footer-links{
+    max-width:1080px;margin:0 auto;padding:18px 20px 38px;
+    border-top:1px solid var(--line);display:flex;flex-wrap:wrap;
+    align-items:center;justify-content:center;gap:10px 18px;font-size:12.5px;color:var(--sub);
+  }
+  .site-footer-links a{color:var(--sub);text-decoration:none;font-weight:600;}
+  .site-footer-links a:hover{color:var(--purple);text-decoration:underline;}
+
+  .cookie-banner{
+    position:fixed;left:0;right:0;bottom:0;z-index:99999;
+    background:#1a2140;color:#f5f2eb;border-top:1px solid #30395c;
+    padding:14px 18px;font-size:13.5px;line-height:1.5;
+    display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between;
+    box-shadow:0 -4px 18px rgba(0,0,0,.22);
+  }
+  .cookie-text{flex:1 1 240px;min-width:0;}
+  .cookie-actions{display:flex;flex-wrap:wrap;gap:8px;max-width:100%;}
+  .cookie-btn{font-size:13px;font-weight:700;padding:8px 14px;border-radius:8px;cursor:pointer;white-space:nowrap;}
+  .cookie-btn-reject{background:transparent;border:1px solid #757fa3;color:#f5f2eb;}
+  .cookie-btn-accept{background:var(--purple);border:1px solid var(--purple);color:#fff;}
+
   @media (max-width: 640px){
     main{padding:0;gap:0;}
+    .guide-section{border-radius:0;border-left:none;border-right:none;padding:24px 16px;}
+    .site-footer-links{padding:18px 16px 34px;}
     .main-section{
       min-height:100dvh;
       border-radius:0;
@@ -125,7 +310,7 @@
     body{background:#fff;}
     header{background:none;box-shadow:none;}
     header::before, header::after, .hero-dots{display:none;}
-    .lang-switch, .currency-bar, .action-bar, .chips{display:none;}
+    .lang-switch, .currency-bar, .action-bar, .chips, .top-back-link, .guide-section, .site-footer-links, .cookie-banner{display:none !important;}
     .goal-form, .cat-form, .row-form, .show-more-row, .del, section button{display:none;}
     .main-section{min-height:0;break-inside:avoid;box-shadow:none;border:1px solid #ccc;}
     main{padding:0;gap:14px;}
@@ -137,29 +322,34 @@
 <header>
   <div class="hero-dots"></div>
   <div class="hero-wrap">
+    <a class="top-back-link" href="https://junpingkoch-web.github.io/">
+      <span data-lang-block="en">← All Free Tools · Junping Koch</span>
+      <span data-lang-block="zh">← 返回全部免费工具 · Junping Koch</span>
+      <span data-lang-block="de">← Alle kostenlosen Tools · Junping Koch</span>
+    </a>
     <div class="hero-top-row">
-      <h1 data-i18n="title"></h1>
+      <h1 data-i18n="title">Personal Finance Planner</h1>
       <div class="lang-switch" id="lang-switch">
         <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
         <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">中文</button>
         <button class="lang-btn" data-lang="de" onclick="setLang('de')">DE</button>
       </div>
     </div>
-    <div class="sub" data-i18n="subtitle"></div>
+    <div class="sub" data-i18n="subtitle">Track income &amp; expenses, budgets and savings goals — all data stays on this device (localStorage).</div>
     <div class="chips-row">
       <div class="chips">
-        <span class="chip c-orange" data-i18n="chipPrivate"></span>
-        <span class="chip c-green" data-i18n="chipNoAccount"></span>
+        <span class="chip c-orange" data-i18n="chipPrivate">100% Local &amp; Private</span>
+        <span class="chip c-green" data-i18n="chipNoAccount">No Account Needed</span>
       </div>
       <div class="action-bar">
-        <button class="action-btn" onclick="printReport()">🖨️ <span data-i18n="printBtn"></span></button>
-        <button class="action-btn" onclick="saveDocument()">💾 <span data-i18n="saveDocBtn"></span></button>
+        <button class="action-btn" onclick="printReport()">🖨️ <span data-i18n="printBtn">Print</span></button>
+        <button class="action-btn" onclick="saveDocument()">💾 <span data-i18n="saveDocBtn">Save Document</span></button>
       </div>
     </div>
     <div class="currency-bar period-bar">
-      <span data-i18n="currencyLabel"></span>
+      <span data-i18n="currencyLabel">Currency</span>
       <select id="currency-select" onchange="setCurrency(this.value)"></select>
-      <span data-i18n="planningPeriod"></span>
+      <span data-i18n="planningPeriod">Planning Period</span>
       <select id="period-type-select" onchange="onPeriodTypeChange()"></select>
       <select id="period-year-select" onchange="onPeriodFieldChange()"></select>
       <select id="period-month-select" onchange="onPeriodFieldChange()"></select>
@@ -171,82 +361,249 @@
 <main>
 
   <section id="goals-section" class="main-section">
-    <div class="h2-row"><span class="icon-badge i-purple">🎯</span><h2 data-i18n="goalsTitle"></h2></div>
-    <div class="hint" data-i18n="goalsHint"></div>
+    <div class="h2-row"><span class="icon-badge i-purple">🎯</span><h2 data-i18n="goalsTitle">Savings Goals</h2></div>
+    <div class="hint" data-i18n="goalsHint">Target — Saved — Progress</div>
     <div id="goals-list"></div>
     <div id="goals-showmore" class="show-more-row"></div>
     <div class="goal-form">
-      <div><label data-i18n="formNameLabel"></label>
+      <div><label data-i18n="formNameLabel">Name</label>
         <select id="goal-name-select" onchange="onGoalNameChange()"></select>
-        <input id="goal-name" data-i18n-placeholder="customNamePlaceholder" style="margin-top:6px;display:none;">
+        <input id="goal-name" data-i18n-placeholder="customNamePlaceholder" placeholder="Custom name" style="margin-top:6px;display:none;">
       </div>
-      <div><label data-i18n="formTargetLabel"></label><input id="goal-target" type="number" step="0.01" placeholder="0.00"></div>
-      <div><label data-i18n="formSavedLabel"></label><input id="goal-saved" type="number" step="0.01" placeholder="0.00"></div>
-      <div><label data-i18n="formTargetDateLabel"></label><input id="goal-date" type="date"></div>
-      <button onclick="addGoal()" data-i18n="addBtn"></button>
+      <div><label data-i18n="formTargetLabel">Target</label><input id="goal-target" type="number" step="0.01" placeholder="0.00"></div>
+      <div><label data-i18n="formSavedLabel">Saved</label><input id="goal-saved" type="number" step="0.01" placeholder="0.00"></div>
+      <div><label data-i18n="formTargetDateLabel">Target date</label><input id="goal-date" type="date"></div>
+      <button onclick="addGoal()" data-i18n="addBtn">+ Add</button>
     </div>
   </section>
 
   <section id="budget-section" class="main-section">
-    <div class="h2-row"><span class="icon-badge i-orange">📊</span><h2 data-i18n="budgetTitle"></h2></div>
-    <div class="hint" data-i18n="budgetHint"></div>
+    <div class="h2-row"><span class="icon-badge i-orange">📊</span><h2 data-i18n="budgetTitle">Budget Categories</h2></div>
+    <div class="hint" data-i18n="budgetHint">Status: OK (&lt;80%) · near limit (80–100%) · over (&gt;100%)</div>
     <table>
       <thead><tr>
-        <th data-i18n="colCategory"></th>
-        <th data-i18n="colBudget"></th>
-        <th data-i18n="colSpent"></th>
-        <th data-i18n="colRemaining"></th>
-        <th data-i18n="colUsage"></th>
-        <th data-i18n="colStatus"></th>
+        <th data-i18n="colCategory">Category</th>
+        <th data-i18n="colBudget">Budget</th>
+        <th data-i18n="colSpent">Spent</th>
+        <th data-i18n="colRemaining">Remaining</th>
+        <th data-i18n="colUsage">Usage</th>
+        <th data-i18n="colStatus">Status</th>
         <th></th>
       </tr></thead>
       <tbody id="budget-rows"></tbody>
     </table>
     <div id="budget-showmore" class="show-more-row"></div>
     <div class="cat-form">
-      <div><label data-i18n="colCategory"></label>
+      <div><label data-i18n="colCategory">Category</label>
         <select id="cat-name-select" onchange="onCatNameChange()"></select>
-        <input id="cat-name" data-i18n-placeholder="customCategoryPlaceholder" style="margin-top:6px;display:none;">
+        <input id="cat-name" data-i18n-placeholder="customCategoryPlaceholder" placeholder="Custom category" style="margin-top:6px;display:none;">
       </div>
-      <div><label data-i18n="formMonthlyBudgetLabel"></label><input id="cat-budget" type="number" step="0.01" placeholder="0.00"></div>
+      <div><label data-i18n="formMonthlyBudgetLabel">Monthly budget</label><input id="cat-budget" type="number" step="0.01" placeholder="0.00"></div>
       <div></div><div></div>
-      <button onclick="addCategory()" data-i18n="addBtn"></button>
+      <button onclick="addCategory()" data-i18n="addBtn">+ Add</button>
     </div>
   </section>
 
   <section id="tx-section" class="main-section">
-    <div class="h2-row"><span class="icon-badge i-green">🧾</span><h2 data-i18n="txTitle"></h2></div>
-    <div class="hint" data-i18n="txHint"></div>
+    <div class="h2-row"><span class="icon-badge i-green">🧾</span><h2 data-i18n="txTitle">Transactions</h2></div>
+    <div class="hint" data-i18n="txHint">Log every income / expense and link it to a category</div>
     <table>
       <thead><tr>
-        <th data-i18n="colDate"></th>
-        <th data-i18n="colType"></th>
-        <th data-i18n="colAmount"></th>
-        <th data-i18n="colAccount"></th>
-        <th data-i18n="colCategory"></th>
-        <th data-i18n="colNote"></th>
+        <th data-i18n="colDate">Date</th>
+        <th data-i18n="colType">Type</th>
+        <th data-i18n="colAmount">Amount</th>
+        <th data-i18n="colAccount">Account</th>
+        <th data-i18n="colCategory">Category</th>
+        <th data-i18n="colNote">Note</th>
         <th></th>
       </tr></thead>
       <tbody id="tx-rows"></tbody>
     </table>
     <div id="tx-showmore" class="show-more-row"></div>
     <div class="row-form">
-      <div><label data-i18n="colDate"></label><input id="tx-date" type="date"></div>
-      <div><label data-i18n="colType"></label><select id="tx-type"><option value="income" data-i18n="typeIncome"></option><option value="expense" selected data-i18n="typeExpense"></option></select></div>
-      <div><label data-i18n="colAmount"></label><input id="tx-amount" type="number" step="0.01" placeholder="0.00"></div>
-      <div><label data-i18n="colAccount"></label><input id="tx-account" data-i18n-placeholder="accountPlaceholder"></div>
-      <div><label data-i18n="colCategory"></label><select id="tx-category"></select></div>
-      <div><label data-i18n="colNote"></label><input id="tx-note" data-i18n-placeholder="notePlaceholder"></div>
-      <button onclick="addTx()" data-i18n="addBtn"></button>
+      <div><label data-i18n="colDate">Date</label><input id="tx-date" type="date"></div>
+      <div><label data-i18n="colType">Type</label><select id="tx-type"><option value="income" data-i18n="typeIncome">Income</option><option value="expense" selected data-i18n="typeExpense">Expense</option></select></div>
+      <div><label data-i18n="colAmount">Amount</label><input id="tx-amount" type="number" step="0.01" placeholder="0.00"></div>
+      <div><label data-i18n="colAccount">Account</label><input id="tx-account" data-i18n-placeholder="accountPlaceholder" placeholder="e.g. Checking"></div>
+      <div><label data-i18n="colCategory">Category</label><select id="tx-category"></select></div>
+      <div><label data-i18n="colNote">Note</label><input id="tx-note" data-i18n-placeholder="notePlaceholder" placeholder="optional"></div>
+      <button onclick="addTx()" data-i18n="addBtn">+ Add</button>
+    </div>
+  </section>
+
+  <section class="guide-section" id="guide">
+    <div data-lang-block="en">
+      <h2>How to Use This Personal Finance Planner</h2>
+      <p>This free, zero-account budgeting tool helps households and individuals organize savings targets, category budgets, and daily income/expense records in one clean view. Everything runs directly in your browser without bank logins, cloud sync, or subscriptions.</p>
+      <div class="guide-grid">
+        <div class="guide-step">
+          <strong>1. Pick Currency &amp; Planning Period</strong>
+          <p>Select CHF, EUR, USD, CNY, or GBP at the top, and filter transactions by All Time, Year, Month, or Quarter (Q1–Q4).</p>
+        </div>
+        <div class="guide-step">
+          <strong>2. Set Savings Goals</strong>
+          <p>Choose from 14 built-in presets (such as Emergency Fund, Vacation, Home Down Payment, or Retirement) or add a custom goal with target amount and date.</p>
+        </div>
+        <div class="guide-step">
+          <strong>3. Allocate Budget Categories</strong>
+          <p>Start with 13 default categories (or add from 30 presets / custom names). Automatic status bars track OK (&lt;80%), Near limit (80–100%), and Over (&gt;100%).</p>
+        </div>
+        <div class="guide-step">
+          <strong>4. Log Transactions &amp; Export</strong>
+          <p>Record each income or expense with date, account, category, and optional note. Click Print for a full report or Save Document to download an offline HTML snapshot.</p>
+        </div>
+      </div>
+      <h3>Practical Budgeting Tips</h3>
+      <ul class="guide-list">
+        <li><strong>Separate fixed and flexible costs first:</strong> Enter predictable monthly bills (Housing/Rent, Health Insurance, Internet &amp; Phone, Public Transit) before setting caps on Dining Out, Entertainment, and Shopping.</li>
+        <li><strong>Watch the 80% threshold early:</strong> Because categories switch to <em>Near limit</em> at 80% usage, reviewing mid-month spending helps prevent end-of-month overruns before they hit 100%.</li>
+        <li><strong>Back up monthly with Save Document:</strong> Since data lives strictly inside this browser's <code>localStorage</code>, exporting a dated HTML snapshot at the end of each month protects your history if you clear browser data or switch devices.</li>
+      </ul>
+      <h3>Frequently Asked Questions</h3>
+      <div class="faq-list">
+        <div class="faq-item">
+          <strong>Where is my financial data stored?</strong>
+          <p>Everything you enter stays strictly in your browser's localStorage under keys prefixed with <code>pfp_</code>. There is no user account, no login, and no server-side database. Clearing your browser site data removes all entries.</p>
+        </div>
+        <div class="faq-item">
+          <strong>How are budget status labels calculated?</strong>
+          <p>Each category compares recorded expenses inside the selected planning period against its budget amount: under 80% is OK, 80% to 100% is Near limit, and over 100% is Over.</p>
+        </div>
+        <div class="faq-item">
+          <strong>Does switching currencies convert my existing amounts?</strong>
+          <p>No. Switching between CHF, EUR, USD, CNY, and GBP updates the display symbol only so your recorded numbers are never altered by assumed exchange rates.</p>
+        </div>
+        <div class="faq-item">
+          <strong>Is this tool financial or tax advice?</strong>
+          <p>No. It is strictly a personal expense and budget tracking utility designed for clarity and privacy — not professional financial, investment, legal, or tax advice.</p>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="zh">
+      <h2>个人财务规划表使用指南</h2>
+      <p>这是一款免费、无需注册账号的本地预算与记账工具，帮助你在一个页面内管理存款目标、分类预算与日常收支流水。所有计算与保存都在你的浏览器本地完成，无需绑定银行卡或同步至云端。</p>
+      <div class="guide-grid">
+        <div class="guide-step">
+          <strong>1. 选择币种与规划周期</strong>
+          <p>顶部支持切换 CHF、EUR、USD、CNY、GBP 五种币种符号，并可按全部时间、年份、月份或季度（Q1–Q4）筛选收支。</p>
+        </div>
+        <div class="guide-step">
+          <strong>2. 设定存款目标</strong>
+          <p>内置应急基金、旅行基金、购房首付、退休基金等 14 个常用目标预设，也支持自定义目标名称、金额与达成日期。</p>
+        </div>
+        <div class="guide-step">
+          <strong>3. 分配预算分类</strong>
+          <p>默认提供 13 个基础分类（另含 30 个预设及自定义选项），进度条自动标识正常（&lt;80%）、接近上限（80–100%）与超支（&gt;100%）。</p>
+        </div>
+        <div class="guide-step">
+          <strong>4. 登记收支并导出备份</strong>
+          <p>记录每笔收入或支出的日期、账户、分类与备注；点击「打印」可展开全部条目打印报表，点击「保存文档」可下载离线 HTML 快照。</p>
+        </div>
+      </div>
+      <h3>实用预算管理建议</h3>
+      <ul class="guide-list">
+        <li><strong>先锁固定支出，再定弹性预算：</strong>先填好房租/房贷、保险、水电燃气、网络电话与公共交通等固定开销，再把剩余空间分配给外出就餐、娱乐和购物。</li>
+        <li><strong>善用 80% 预警线：</strong>当某项分类使用率达到 80% 会自动变为「接近上限」，月中复盘一次就能提前踩刹车，避免月底透支。</li>
+        <li><strong>每月留存一份离线快照：</strong>因为全部数据只保存在当前浏览器的 <code>localStorage</code> 中，建议每月末点击「保存文档」备份成带日期的 HTML 文件，防止清理缓存或更换设备时丢失记录。</li>
+      </ul>
+      <h3>常见问题（FAQ）</h3>
+      <div class="faq-list">
+        <div class="faq-item">
+          <strong>我的财务数据保存在哪里？</strong>
+          <p>所有输入数据仅存储在你当前浏览器的 localStorage（以 <code>pfp_</code> 开头的键名）中，无账号、无登录、无服务器数据库。清除浏览器站点数据即可完全删除。</p>
+        </div>
+        <div class="faq-item">
+          <strong>预算状态是如何判断的？</strong>
+          <p>系统按当前选定的规划周期汇总该分类的实际支出，并与预算金额对比：低于 80% 显示正常，80%–100% 显示接近上限，超过 100% 显示超支。</p>
+        </div>
+        <div class="faq-item">
+          <strong>切换币种会自动换算已有金额吗？</strong>
+          <p>不会。在 CHF、EUR、USD、CNY、GBP 之间切换时仅更改货币符号，不会用假设汇率修改你已录入的原始账目数字。</p>
+        </div>
+        <div class="faq-item">
+          <strong>本工具是否构成理财或税务建议？</strong>
+          <p>不构成。本工具仅用于个人收支记录与预算追踪，不连接任何金融机构，也不构成专业理财、投资、法律或税务意见。</p>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="de">
+      <h2>So nutzt du den Finanzplaner</h2>
+      <p>Dieses kostenlose Budget-Tool funktioniert vollständig ohne Konto direkt im Browser. Es bündelt Sparziele, Budgetkategorien sowie Einnahmen und Ausgaben auf einer Seite — ohne Bankverbindung, Cloud-Synchronisierung oder Abo.</p>
+      <div class="guide-grid">
+        <div class="guide-step">
+          <strong>1. Währung &amp; Zeitraum wählen</strong>
+          <p>Oben stehen CHF, EUR, USD, CNY und GBP zur Auswahl. Filtere deine Buchungen nach gesamtem Zeitraum, Jahr, Monat oder Quartal (Q1–Q4).</p>
+        </div>
+        <div class="guide-step">
+          <strong>2. Sparziele anlegen</strong>
+          <p>Nutze eine der 14 Vorlagen (z. B. Notgroschen, Urlaub, Eigenheim Anzahlung, Altersvorsorge) oder erstelle eigene Ziele mit Zielbetrag und Datum.</p>
+        </div>
+        <div class="guide-step">
+          <strong>3. Budgetkategorien planen</strong>
+          <p>Starte mit 13 Standardkategorien (sowie 30 Vorlagen und eigenen Namen). Balken zeigen automatisch OK (&lt;80 %), Fast am Limit (80–100 %) und Überschritten (&gt;100 %).</p>
+        </div>
+        <div class="guide-step">
+          <strong>4. Buchungen erfassen &amp; sichern</strong>
+          <p>Erfasse Einnahmen und Ausgaben samt Datum, Konto, Kategorie und Notiz. Über „Drucken“ oder „Dokument speichern“ sicherst du jederzeit einen vollständigen HTML-Schnappschuss.</p>
+        </div>
+      </div>
+      <h3>Praktische Budget-Tipps</h3>
+      <ul class="guide-list">
+        <li><strong>Fixkosten zuerst eintragen:</strong> Plane zuerst wiederkehrende Posten wie Miete/Hypothek, Krankenversicherung, Nebenkosten, Internet &amp; Telefon sowie ÖPNV, bevor du Limits für Freizeit und Einkaufen festlegst.</li>
+        <li><strong>Die 80-%-Warnmarke nutzen:</strong> Sobald eine Kategorie 80 % erreicht, wechselt der Status auf <em>Fast am Limit</em> — ideal für einen kurzen Check zur Monatsmitte.</li>
+        <li><strong>Regelmäßige Offline-Sicherung:</strong> Da alle Eingaben ausschließlich im lokalen <code>localStorage</code> des Browsers liegen, empfiehlt sich zum Monatsende ein Export über „Dokument speichern“.</li>
+      </ul>
+      <h3>Häufige Fragen (FAQ)</h3>
+      <div class="faq-list">
+        <div class="faq-item">
+          <strong>Wo werden meine Finanzdaten gespeichert?</strong>
+          <p>Ausschliesslich lokal im localStorage deines Browsers unter dem Präfix <code>pfp_</code>. Es gibt kein Nutzerkonto, keinen Login und keine serverseitige Datenbank.</p>
+        </div>
+        <div class="faq-item">
+          <strong>Wie werden die Budget-Status berechnet?</strong>
+          <p>Verglichen werden alle Ausgaben des gewählten Planungszeitraums mit dem Budgetbetrag: unter 80 % = OK, 80–100 % = Fast am Limit, über 100 % = Überschritten.</p>
+        </div>
+        <div class="faq-item">
+          <strong>Rechnet der Währungswechsel meine Beträge um?</strong>
+          <p>Nein. Der Wechsel zwischen CHF, EUR, USD, CNY und GBP passt lediglich das Währungssymbol an, ohne erfasste Beträge durch geschätzte Wechselkurse zu verändern.</p>
+        </div>
+        <div class="faq-item">
+          <strong>Ist dieses Tool eine Finanz- oder Steuerberatung?</strong>
+          <p>Nein. Es dient ausschliesslich der persönlichen Haushalts- und Budgetübersicht und ersetzt keine professionelle Finanz-, Anlage- oder Steuerberatung.</p>
+        </div>
+      </div>
     </div>
   </section>
 
   <div class="footer-note">
-    <span data-i18n="disclaimer"></span>
-    &nbsp;·&nbsp;<span class="reset-link" onclick="resetAll()" data-i18n="resetLink"></span>
+    <span data-i18n="disclaimer">This tool only tracks the numbers you enter; it is not financial advice.</span>
+    &nbsp;·&nbsp;<span class="reset-link" onclick="resetAll()" data-i18n="resetLink">Clear all data &amp; reset</span>
   </div>
 
 </main>
+
+<footer class="site-footer-links" aria-label="Portfolio and legal links">
+  <a href="https://junpingkoch-web.github.io/">
+    <span data-lang-block="en">All Tools</span><span data-lang-block="zh">全部工具</span><span data-lang-block="de">Alle Tools</span>
+  </a>
+  <a href="https://junpingkoch-web.github.io/about.html">
+    <span data-lang-block="en">About</span><span data-lang-block="zh">关于我</span><span data-lang-block="de">Über mich</span>
+  </a>
+  <a href="https://junpingkoch-web.github.io/privacy.html">
+    <span data-lang-block="en">Privacy</span><span data-lang-block="zh">隐私政策</span><span data-lang-block="de">Datenschutz</span>
+  </a>
+  <a href="https://junpingkoch-web.github.io/terms.html">
+    <span data-lang-block="en">Terms</span><span data-lang-block="zh">使用条款</span><span data-lang-block="de">Nutzungsbedingungen</span>
+  </a>
+  <a href="https://junpingkoch-web.github.io/impressum.html">
+    <span data-lang-block="en">Legal Notice</span><span data-lang-block="zh">法律声明</span><span data-lang-block="de">Impressum</span>
+  </a>
+  <a href="https://junpingkoch-web.github.io/contact.html">
+    <span data-lang-block="en">Contact</span><span data-lang-block="zh">联系</span><span data-lang-block="de">Kontakt</span>
+  </a>
+</footer>
 
 <script>
 const STORAGE_KEY = 'pfp_data_v1';
@@ -333,7 +690,16 @@ const STR = {
   sampleTag:        { en:'Sample', zh:'示例', de:'Beispiel' },
 };
 
-let currentLang = localStorage.getItem(LANG_KEY) || 'en';
+let currentLang = (function(){
+  try {
+    const saved = localStorage.getItem(LANG_KEY) || localStorage.getItem('siteLang');
+    if (saved === 'en' || saved === 'zh' || saved === 'de') return saved;
+  } catch (e) {}
+  const nav = (navigator.language || '').toLowerCase();
+  if (nav.indexOf('zh') === 0) return 'zh';
+  if (nav.indexOf('de') === 0) return 'de';
+  return 'en';
+})();
 
 function t(key){
   const entry = STR[key];
@@ -696,6 +1062,7 @@ function addCategory(){
   if(!name) return;
   data.categories.push({ id: uid(), name, budget, sample:false });
   saveData(data);
+  if (typeof gtag === 'function') gtag('event', 'tool_result_generated', { tool_name: 'personal-finance-planner' });
   document.getElementById('cat-name').value='';
   document.getElementById('cat-budget').value='';
   document.getElementById('cat-name-select').selectedIndex = 0;
@@ -717,6 +1084,7 @@ function addTx(){
   if(!amount || amount <= 0) return;
   data.transactions.unshift({ id: uid(), date, type, amount, account, category, note, sample:false });
   saveData(data);
+  if (typeof gtag === 'function') gtag('event', 'tool_result_generated', { tool_name: 'personal-finance-planner' });
   ['tx-amount','tx-account','tx-note'].forEach(id => document.getElementById(id).value='');
   renderAll();
 }
@@ -733,6 +1101,7 @@ function addGoal(){
   if(!name || target <= 0) return;
   data.goals.push({ id: uid(), name, target, saved, date, sample:false });
   saveData(data);
+  if (typeof gtag === 'function') gtag('event', 'tool_result_generated', { tool_name: 'personal-finance-planner' });
   ['goal-name','goal-target','goal-saved','goal-date'].forEach(id => document.getElementById(id).value='');
   document.getElementById('goal-name-select').selectedIndex = 0;
   onGoalNameChange();
@@ -759,7 +1128,7 @@ function printReport(){
 function buildSnapshotHTML(){
   const styleTag = document.querySelector('style').outerHTML;
   const mainClone = document.querySelector('main').cloneNode(true);
-  mainClone.querySelectorAll('.goal-form, .cat-form, .row-form, .show-more-row, button').forEach(el => el.remove());
+  mainClone.querySelectorAll('.goal-form, .cat-form, .row-form, .show-more-row, .guide-section, button').forEach(el => el.remove());
   const locale = currentLang === 'zh' ? 'zh-CN' : currentLang === 'de' ? 'de-DE' : 'en-US';
   const generatedAt = new Date().toLocaleString(locale);
   return `<!DOCTYPE html>
@@ -786,6 +1155,7 @@ ${styleTag}
 function saveDocument(){
   withFullyExpanded(() => {
     const html = buildSnapshotHTML();
+    if (typeof gtag === 'function') gtag('event', 'tool_result_generated', { tool_name: 'personal-finance-planner' });
     const blob = new Blob([html], { type: 'text/html' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
