@@ -6,6 +6,9 @@
 <title>Personal Finance Planner · 个人财务规划表 · Finanzplaner</title>
 <meta name="description" content="Free local Personal Finance Planner: track budgets, expenses &amp; savings goals in CHF/EUR/USD/CNY/GBP. 免费本地个人财务规划表。Lokaler Finanzplaner.">
 <meta name="robots" content="index, follow">
+<meta name="author" content="Junping Koch">
+<meta name="copyright" content="© 2027 Junping Koch. All Rights Reserved. https://junpingkoch-web.github.io/">
+<link rel="author" href="https://junpingkoch-web.github.io/">
 <link rel="canonical" href="https://junpingkoch-web.github.io/personal-finance-planner/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Personal Finance Planner · 个人财务规划表 · Finanzplaner">
@@ -85,6 +88,7 @@
     'analytics_storage': 'denied', 'wait_for_update': 500
   });
   (function(){
+    if (typeof window.__tcfapi === 'function') return;
     var KEY = 'cookieConsent';
     var saved = null;
     try { saved = localStorage.getItem(KEY); } catch (e) {}
@@ -98,6 +102,7 @@
       apply(true);
     } else if (saved !== 'denied') {
       document.addEventListener('DOMContentLoaded', function () {
+        if (typeof window.__tcfapi === 'function') return;
         var b = document.createElement('div');
         b.className = 'cookie-banner';
         b.setAttribute('role', 'region');
@@ -605,7 +610,7 @@
       <ul class="guide-list">
         <li><strong>Fixkosten zuerst eintragen:</strong> Plane zuerst wiederkehrende Posten wie Miete/Hypothek, Krankenversicherung, Nebenkosten, Internet &amp; Telefon sowie ÖPNV, bevor du Limits für Freizeit und Einkaufen festlegst.</li>
         <li><strong>Die 80-%-Warnmarke nutzen:</strong> Sobald eine Kategorie 80 % erreicht, wechselt der Status auf <em>Fast am Limit</em> — ideal für einen kurzen Check zur Monatsmitte.</li>
-        <li><strong>Regelmäßige Offline-Sicherung:</strong> Da alle Eingaben ausschließlich im lokalen <code>localStorage</code> des Browsers liegen, empfiehlt sich zum Monatsende ein Export über „Dokument speichern“.</li>
+        <li><strong>Regelmässige Offline-Sicherung:</strong> Da alle Eingaben ausschliesslich im lokalen <code>localStorage</code> des Browsers liegen, empfiehlt sich zum Monatsende ein Export über „Dokument speichern“.</li>
       </ul>
       <h3>Häufige Fragen (FAQ)</h3>
       <div class="faq-list">
